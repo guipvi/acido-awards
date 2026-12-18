@@ -1,0 +1,7 @@
+# Conceito e descrição
+
+tela dinâmica que apresenta os dados para os usuários. Durante a etapa 1, ela será inacessível. Durante a etapa 2, ela mostrará um ranking das categorias mais votadas e cada categoria poderá ser clicada para o usuário (re)fazer sua relação entre aquela categoria e outras conforme awards-relations; cada elemento aparecerá com um fundo azul e uma barra verde por cima representando a quantidade de votos como se o layout fosse ao mesmo tempo que interativo, um gráfico (no canto direito de cada elemento, constará entre parentes o número de votos daquela categoria). Durante, a etapa 3, a lista-gráfico constará o nome de cada usuário num ranking de quem tem mais categorias associadas para menos (seguir layout do dashboard da etapa 2, mas a barra verde deve representar o número de categorias que aquele usuário é vencedor); até as 5 da manhã do dia 1, no dashboard dessa etapa, haverá na parte inferior um botão "voltar" para refazer os votos e um botão finalizar. Após o prazo de todas etapas ou até o último usuário finalizar suas votações, desbloqueará um botão "Ver categorias" no dashboard da etapa 3: serão cards em ordem alfabética que você desliza para a esquerda ou para a direita com o nome da categoria, o nome do usuário, um troféuzinho e a foto do usuário caso ele tenha imputado.
+
+# Tabelas relacionadas
+
+todas

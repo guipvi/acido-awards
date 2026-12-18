@@ -1,0 +1,11 @@
+# Conceito e descrição
+
+Na primeira etapa, os usuários levantarão até 40 categorias de "awards" propostas. Cada usuário proporá até 4 em princípio (estima-se 10 usuários) (o número de propostas do usuário poderá aumentar no dia 23 de dezembro). A visão será como uma lista. O usuário poderá ver cada categoria que propôs, um botão "adicionar categoria" abaixo (esmaecido quando o usuário já tiver proposto 4 categorias de awards e habilitado quando o número for menor que esse), um botão de excluir no canto direito do elemento de cada categoria e um aviso em amarelo dizendo que no dia 25 em si cada usuário poderá propor números indefinidos de categorias até completar 40 total (ordem de criação: quem fizer primeiro tem prioridade) (no aviso, descreve-se também x/40 até o momento de propostas): e assim deve ser configurado o sistema, de acordo com o aviso. Seguir diretrizes de design da tela inicial
+
+# Conexões
+
+Dashboard
+
+# Tabelas relacionadas
+
+awards

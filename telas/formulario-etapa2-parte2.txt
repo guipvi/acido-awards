@@ -1,0 +1,13 @@
+# Conceito e descrição
+
+Essa tela aparecerá uma vez para cada categoria que o usuário votou: ele terá a chance de declarar que acha que aquela categoria é a mesma que outra e devem ser mesclados os votos.
+
+Aparecerão todas as categorias exceto a que o usuário votou para ele declarar que devem ser mescladas: ele poderão selecionar qualquer quantia e clicar para continuar (ou pular: não registrando awards-relations). 
+
+# Conexões
+
+após passar por todas as categorias que o votante selecionou, uma tela para cada, ele será direcionado para o dashboard
+
+# Tabelas
+
+awards-relations

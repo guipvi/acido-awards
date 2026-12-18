@@ -1,0 +1,14 @@
+#campos
+
+id_usuario
+id_award
+
+#OBS
+
+1) Quando 2 awards relacionados emparem em votos unitários desconsiderando as relações, o award da categoria será definido aleatoriamente
+
+2) Awards que tiverem empatados no último lugar elegível, caso hajam, serão selecionados aleatoriamente para compor a lista final
+
+3) Awards relacionados contam apenas uma vez para a seleção final
+
+4) Caso, dadas as relações, não seja possível fechar as 20 categorias finais por conta de relacionamentos excessivos, até que sejam de fato fechadas essas 20 categorias, as relações vão sendo desconsideradas por ordem decrescente de índice de relacionamento (soma todos os votos positivos para haver o relacionamento entre as duas categorias e divide pela soma de quantas pessoas analisaram se havia ou não relação entre as categorias) (caso o índice de relacionamento seja empatado entre as categorias em último, são selecionadas aleatoriamente essas num mesmo patamar de singularidade)

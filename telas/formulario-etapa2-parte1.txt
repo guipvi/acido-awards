@@ -1,0 +1,19 @@
+# Conceito e descrição
+
+Na primeira etapa, os usuários levantaram até 40 categorias de "awards" propostas. Cada usuário propos 4 em média (estima-se 10 usuários) e na etapa 2 cada um votará em 6 de todas propostas para serem as definitivas. Para cada categoria selecionada, ela fica destacada em verde de alto contraste no fundo branco. As não selecionadas estão em azul. Seguir diretrizes de design da tela-inicial.
+
+Na parte de baixo da tela ficará sempre presente um botão continuar esmaecido até que as 6 propostas de awards sejam votadas. Ele será desbloqueado ao usuário selecionar as 6 propostas.
+
+Na primeira vez que o usuário clica na proposta ela é selecionada e na segunda ela é deselecionada.
+
+O usuário será advertido que caso perceba que tem categorias repetidas ou que são conceitualmente a mesma coisa, ele só precisa selecionar uma: terá a chance de definir que acha que categorias devem ser mescladas na parte 2. Esse aviso aparecerá como um pop-up nesta tela antes de ele iniciar. Ele será também advertido antes de passar para a parte 2 que não deve selecionar categorias repetidas ou seu voto será redundante, não contabilizando suas vezes, pedindo que ele responda se entendeu e quer continuar com "sim" ou "não"
+
+# Conexões
+
+vai para a tela formulario-etapa2-parte2
+
+# Tabelas relacionadas
+
+users
+awards
+awards-selection

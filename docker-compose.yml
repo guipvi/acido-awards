@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    container_name: acido-awards
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DB_PATH: /app/data/acido.sqlite
+      APP_TZ: America/Sao_Paulo
+      EVENT_YEAR: "2026"
+      ENABLE_MOCK: "true"
+      AUTO_SEED_SCENARIO: etapa1
+      # Opcional: sobrescrever datas (ISO 8601). Ex.:
+      # STAGE1_DEADLINE: "2026-12-23T23:59:59-03:00"
+      # UNLIMITED_FROM: "2026-12-25T00:00:00-03:00"
+      # STAGE2_DEADLINE: "2026-12-29T23:59:59-03:00"
+      # STAGE3_FREE_AT: "2026-12-31T00:00:00-03:00"
+      # STAGE3_DEADLINE: "2027-01-01T05:00:00-03:00"
+    volumes:
+      - acido_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  acido_data:

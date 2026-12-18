@@ -1,0 +1,5 @@
+# campos
+
+user
+award
+user_voted

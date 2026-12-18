@@ -1,0 +1,18 @@
+# Conceito e descrição
+
+Durante a etapa 3, cada usuário poderá votar quem ganha em qual categoria para cada usuário (inclusive ele mesmo). O detalhe, é que você só pode votar no mesmo usuário 2 vezes. As opções serão as 20 categorias combinadas mais votadas. Funcionará assim: o sistema primeiro contabilizará todos os votos naquela categoria em específico, depois, para cada combinação entre ela e outra categoria, o sistema verificará que usuários fizeram a analise para a tabela awards-relations (afinal, por padrão cada usuário só analisa relação entre categorias para as que ele mesmo votou: é completamente opcional fazer relações pelo dashboard). Sempre que 50% ou mais dos usuários que fizeram a análise de relacionamento considerarem que as categorias são redundantes entre elas, os votos se somarão. O nome final da categoria será o mais votado entre as categorias relacionadas.
+
+O formato será o de uma lista com o nome de cada usuário. Para cada usuário, o usuário da sessão poderá clicar no nome dele e selecionar até 2 categorias em um pop up. Usuários com menos que duas categorias selecionadas aparecerão com o card em azul e os que já tiverem selecionadas 2 categorias aparecerão em verde.
+
+Será sempre presente um botão "continuar" no fim da tela, mas ele só será desbloqueado se já tiver passado das 00 horas do dia 31 de dezembro ou se o usuário já tiver dado os dois votos por usuário.
+
+# Conexões
+
+Dashboard
+
+# Tabelas relacionadas
+
+awards-selection
+awards-relations
+users
+votes

@@ -1,0 +1,5 @@
+# campos
+
+id
+nome
+user-proposal (id do usuário que propôs)

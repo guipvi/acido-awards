@@ -1,0 +1,13 @@
+#campos
+
+id
+nome
+senha
+foto
+dispositivo
+n_proposals (count de categorias que propôs)
+n_selecions (count de categorias que selecionou para a premiação)
+
+#OBS
+
+Travar cadastros diferentes num mesmo dispositivo: avisa pro usuário que ele já está registrado

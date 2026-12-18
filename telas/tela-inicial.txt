@@ -1,0 +1,13 @@
+# Conceito e descrição
+
+na tela inicial, o usuário deve fazer login e senha ou cadastrar-se (apenas um cadastro por dispositivo possível)
+
+A tela deve ser colorida com cores contrastantes e vivas com linhas pretas e grossas de contorno nos elementos com pontas arredondas.
+
+# Conexões
+
+Após logado, o usuário será encaminhado ou para seu dashboard (caso já tenha feito a sua votação ou tenha estourado os limites de tempo das etapas, 23 de dezembro para a primeira, 29 de dezembro para a segunda e 1 de janeiro às 5 da manhã para a última) ou para o formulário da etapa respectiva.
+
+# Tabelas relacionadas
+
+users

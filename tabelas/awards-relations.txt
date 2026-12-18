@@ -1,0 +1,11 @@
+#campos
+
+id_award1
+id_award2
+user
+related (booleano: se usuário selecionou ou não)
+
+#OBS
+1) a relação existe em relação ao usuário: se ele não fez a análise, a linha não existe
+2) sempre que for criada uma linha id_award1 para id_award2, ela é criada vice-versa também ou editada caso existe
+3) caso o usuário na etapa 2 faça relações inconsistentes: em uma award falar  que tem relação e quando no outro dizer o contrário, nessa ação o usuário será notificado da inconsistência para cada award, que estará listado no popup, perguntando se quer manter ou não essas últimas alterações (caso não, o popup fecha e ele continua na mesma página).
