@@ -33,6 +33,7 @@ export default function Layout() {
   const [savingPhoto, setSavingPhoto] = useState(false);
   const [photoError, setPhotoError] = useState('');
   const fileRef = useRef(null);
+  const cameraRef = useRef(null);
 
   const liveStage = config ? computeStage(now, config.deadlines) : 'etapa1';
   const onMockPage = location.pathname === '/mock';
@@ -179,9 +180,22 @@ export default function Layout() {
               onChange={onPickFile}
               style={{ display: 'none' }}
             />
-            <button type="button" className="btn btn-yellow" onClick={() => fileRef.current?.click()}>
-              <CameraIcon /> {t('Escolher imagem')}
-            </button>
+            <input
+              ref={cameraRef}
+              type="file"
+              accept="image/*"
+              capture="user"
+              onChange={onPickFile}
+              style={{ display: 'none' }}
+            />
+            <div className="row gap-sm">
+              <button type="button" className="btn btn-yellow" onClick={() => cameraRef.current?.click()}>
+                <CameraIcon /> {t('Tirar foto')}
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={() => fileRef.current?.click()}>
+                {t('Escolher imagem')}
+              </button>
+            </div>
             {photoError && <p className="form-error">{photoError}</p>}
           </div>
         </Modal>

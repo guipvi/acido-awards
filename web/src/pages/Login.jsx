@@ -16,6 +16,7 @@ export default function Login() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const fileRef = useRef(null);
+  const cameraRef = useRef(null);
 
   const deviceLocked = !!config?.deviceLocked;
   const mockActive = !!config?.mockActive;
@@ -216,6 +217,14 @@ export default function Login() {
                   <span className="muted">{t('Aparece nos cards se você vencer uma categoria.')}</span>
                   <div className="row gap-sm">
                     <input
+                      ref={cameraRef}
+                      type="file"
+                      accept="image/*"
+                      capture="user"
+                      onChange={onPickPhoto}
+                      style={{ display: 'none' }}
+                    />
+                    <input
                       ref={fileRef}
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/gif"
@@ -225,10 +234,18 @@ export default function Login() {
                     <button
                       type="button"
                       className="btn btn-small btn-yellow"
+                      onClick={() => cameraRef.current?.click()}
+                      disabled={deviceLocked}
+                    >
+                      <CameraIcon size={15} /> {t('Tirar foto')}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-small btn-ghost"
                       onClick={() => fileRef.current?.click()}
                       disabled={deviceLocked}
                     >
-                      <CameraIcon size={15} /> {t('Escolher foto')}
+                      {t('Escolher foto')}
                     </button>
                     {foto && (
                       <button

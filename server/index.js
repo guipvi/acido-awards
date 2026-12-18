@@ -57,7 +57,7 @@ const MOCK_ENABLED = process.env.ENABLE_MOCK === 'true';
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '3mb' }));
+app.use(express.json({ limit: '10mb' }));
 app.use(cookieParser());
 app.use('/api', ensureDeviceCookie, attachUser);
 

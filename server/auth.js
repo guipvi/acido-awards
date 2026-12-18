@@ -26,9 +26,10 @@ export function verifyPassword(password, stored) {
 export function validatePhoto(foto) {
   if (foto === null || foto === undefined || foto === '') return null;
   if (typeof foto !== 'string') throw new HttpError(400, 'Foto inválida.');
-  if (foto.length > 2_200_000) throw new HttpError(400, 'A foto deve ter no máximo 1,5 MB.');
   const m = /^data:image\/(png|jpeg|jpg|webp|gif);base64,([A-Za-z0-9+/=]+)$/.exec(foto);
   if (!m) throw new HttpError(400, 'Formato de foto inválido. Use PNG, JPG, WEBP ou GIF.');
+  const bytes = Buffer.from(m[2], 'base64').length;
+  if (bytes > 5_000_000) throw new HttpError(400, 'A foto deve ter no máximo 5 MB.');
   return foto;
 }
 
