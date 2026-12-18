@@ -1,0 +1,48 @@
+﻿================================================================================
+DEPLOY DO ACIDO AWARDS NA SUA VPS VIA DOCKER
+================================================================================
+
+Passo 1: Conectar ao repositório no GitHub e clonar na VPS
+
+ssh root@179.197.227.127 -o StrictHostKeyChecking=no
+cd /home/root
+sudo apt update && sudo apt install -y git docker.io docker-compose curl unzip
+git clone https://github.com/Guilherme/acido-awards.git ~/acido-awards
+
+Passo 2: Entrar no diretório do projeto e configurar variáveis de ambiente
+
+cd ~/acido-awards
+cp .env.example .env
+# Editar arquivo .env se necessário (opcional):
+#   - PORT=3000
+#   - APP_TZ=America/Sao_Paulo
+#   - EVENT_YEAR=2026
+#   - ENABLE_MOCK=false (ou true para testes)
+
+Passo 3: Iniciar Docker Compose
+
+docker compose up -d --build
+
+Passo 4: Verificar se tudo está rodando
+
+curl http://localhost:3000/mock
+echo "Site disponível em: http://seu-ip-publico:3000"
+
+================================================================================
+REPOSITORIO PUBLICO: https://github.com/Guilherme/acido-awards
+================================================================================
+
+Funcionalidades incluídas:
+  ✅ Tradução automática PT/ES (botão PT | ES no cabeçalho)
+  ✅ Mocks para cada etapa (/mock com senha 1234)
+  ✅ Regra de categoria única por eleitor (Etapa 3)
+  ✅ Cadastro em qualquer etapa
+  ✅ 40 prêmios, sistema ilimitado após prazo
+  ✅ Dashboard e resultados finais
+  ✅ Cards premiados alfabéticos
+
+Para acessar via navegador:
+  1. Encontre o IP público da sua VPS (digite seu domínio ou IP)
+  2. Acesse http://<SEU_IP_PUBLICO>:3000/
+
+================================================================================

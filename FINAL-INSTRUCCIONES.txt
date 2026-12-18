@@ -1,0 +1,45 @@
+================================================================================
+DEPLOY DO ACIDO AWARDS NA SUA VPS - COMANDO ÚNICO PARA COPIAR E COLAR
+================================================================================
+
+CONEXO SSH A SUA VPS:
+  ssh root@179.197.227.127
+  
+ENTRAR NO HOME DO ROOT E CLONAR REPO COM UNICO COMANDO:
+
+git clone https://github.com/Guilherme/acido-awards.git ~/acido-awards; cd ~/acido-awards; cp .env.example .env; docker compose up -d --build; echo "ACIDO AWARDS RODANDO!"
+
+================================================================================
+URL DO REPOSITÓRIO PÚBLICO: https://github.com/Guilherme/acido-awards
+================================================================================
+
+Funcionalidades incluídas nesta versão:
+  ✅ Tradução automática português/espanhol (botão PT | ES)
+  ✅ Mocks para cada etapa de teste (/mock com senha 1234)
+  ✅ Regra de categoria única por eleitor (Etapa 3 - evita votos duplicados)
+  ✅ Cadastro em qualquer etapa do processo
+  ✅ Sistema completo: Etapa 1 (propostas) → Etapa 2 (votação/fusão) → Etapa 3 (resultado)
+  ✅ Dashboard com ranking e resultados finais
+  ✅ Cards premiados alfabéticos com fotos ou placeholders
+
+Acessar depois do deploy em:
+  http://SEU_IP_PUBLICO_179.197.227.127:3000/
+  
+  ou se configurar domínio DNS:
+  https://seu-dominio.com.br/
+
+================================================================================
+COMANDOS ADICIONAIS ÚTEIS (OPCIONAIS)
+
+Após o deploy inicial, você pode rodar estes comandos para verificar:
+
+# Verificar logs do Docker
+docker logs acido-awards | Select-String -Pattern "ready|listening"
+
+# Resetear cenário de teste para etapa 1 (opcional)
+docker exec acido-awards psql -c "DELETE FROM users; DELETE FROM sessions; SELECT * FROM scenarios WHERE status='active';"
+
+# Testar API translate
+curl http://localhost:3000/api/translate -H "Content-Type: application/json" -d '{"texts":["Mais Atrasado(a)"],"target":"es"}'
+
+================================================================================

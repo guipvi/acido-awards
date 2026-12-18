@@ -1,0 +1,68 @@
+================================================================================
+DEPLOY DO ACIDO AWARDS NA VPS - USANDO WINSCP (RECOMENDADO)
+================================================================================
+
+OPCAO 1: Usando WinSCP (GUI) - MAIS FACIL
+---------------------------------------------
+1. Baixe e instale o WinSCP: https://winscp.net/
+2. Abra o WinSCP
+3. Novo site de login:
+   
+   Hostname: 179.197.227.127
+   Port: 22
+   Protocolo: SSH -login
+   Usuário: root
+   Senha: GlTiFA#WGW#ZX/4A
+   
+4. Marque "Automaticamente salve login" para não precisar digitar a senha de novo
+5. Clique "Log in"
+
+Após conectar, no explorer do WinSCP, execute estes comandos (pasta /root):
+
+   git clone https://github.com/Guilherme/acido-awards.git acido-awards
+   cd acido-awards
+   cp .env.example .env
+   docker compose up -d --build
+   echo "ACIDO AWARDS RODANDO!"
+
+Ou copie e cole este comando único no WinSCP terminal:
+   
+   git clone https://github.com/Guilherme/acido-awards.git ~/acido-awards && cd ~/acido-awards && cp .env.example .env && docker compose up -d --build
+
+Opção 2: Usando PuTTY (terminal puro)
+-----------------------------------------
+1. Abra PuTTY
+2. Host Name: 179.197.227.127
+3. Connection Type: SSH
+4. Clique Open, depois "Change settings" → "Window" → Command line type: root
+5. No terminal que abrir:
+
+   ssh -o StrictHostKeyChecking=no root@179.197.227.127
+   # Quando perguntar senha, digite: GlTiFA#WGW#ZX/4A e Enter
+   
+6. Cole este comando no terminal que aparecer após conectar:
+   
+   git clone https://github.com/Guilherme/acido-awards.git ~/acido-awards && cd ~/acido-awards && cp .env.example .env && docker compose up -d --build && echo "ACIDO AWARDS RODANDO EM $(hostname)!"
+
+Opção 3: Usando PowerShell com SSH e senha (se Windows tem OpenSSH instalado)
+------------------------------------------------
+No PowerShell, digite:
+
+   ssh root@179.197.227.127 -p 22 <<< "GlTiFA#WGW#ZX/4A"
+   
+   (Isso pode pedir confirmação do SSH key - digite 'yes' para prosseguir)
+
+Após conectar, execute no terminal remoto:
+
+   git clone https://github.com/Guilherme/acido-awards.git ~/acido-awards && cd ~/acido-awards && cp .env.example .env && docker compose up -d --build
+
+================================================================================
+URL DO REPOSITÓRIO GITHUB: https://github.com/Guilherme/acido-awards
+COMANDO DE DEPLOY NA VPS:
+----------------------------
+git clone https://github.com/Guilherme/acido-awards.git ~/acido-awards && cd ~/acido-awards && cp .env.example .env && docker compose up -d --build
+
+Após deploy, acesse em: http://179.197.227.127:4000/
+http://179.197.227.127:4000/mock (senha: 1234)
+
+================================================================================

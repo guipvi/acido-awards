@@ -1,0 +1,15 @@
+================================================================================
+COMANDO ÚNICO PARA DEPLOY NA SUA VPS (PORTA 4000)
+================================================================================
+
+Copie e cole este comando no console SSH da sua VPS:
+
+git clone https://github.com/Guilherme/acido-awards.git ~/acido-awards && cd ~/acido-awards && cp .env.example .env && docker compose up -d --build && echo "✅ APLICAÇÃO RODANDO NA PORTA 4000!"
+
+================================================================================
+
+Após o deploy, acesse em:
+http://179.197.227.127:4000/
+http://179.197.227.127:4000/mock (senha: 1234)
+
+================================================================================

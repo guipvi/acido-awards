@@ -1,0 +1,66 @@
+================================================================================
+CRIE SEU REPOSITÓRIO NO GITHUB (GUilherme) - GUIA PASSO A PASSO
+================================================================================
+
+PASSO 1: Acesse o GitHub.com e crie o repositório
+----------------------------------------------------
+1. Abra https://github.com em seu navegador (você já está logado?)
+
+2. Clique no botão "+" no canto superior direito → "New repository"
+
+3. Preencha assim:
+   - Repository name: acido-awards
+   - Description: Ácido Awards - Prêmio com tradução PT/ES e todos os recursos
+   - Public: ✓ (marque esta opção para que seja público)
+   - Initialize this repository with a README: [desligado]
+
+4. Clique em "Create repository"
+
+PASSO 2: Copie a URL do seu repositório
+------------------------------------------
+Depois de criar, você verá algo como:
+https://github.com/Guilherme/acido-awards.git
+
+Copie esta URL para o próximo passo.
+
+PASSO 3: Configure Git no seu computador e faça push
+-------------------------------------------------------
+Edite ou remova a linha do remote origin:
+
+git remote remove origin
+
+Adicione a URL correta:
+
+git remote add origin [SUA_URL_DO_GITHUB_AQUI]
+# Exemplo: git remote add origin https://github.com/Guilherme/acido-awards.git
+
+Faz commit e push:
+
+git commit -m "Initial commit: Acido Awards"
+git push origin master
+
+================================================================================
+
+COMANDO ÚNICO APÓS CRIAR O REPOSITÓRIO
+================================================================================
+
+Crie o repositório no GitHub com nome: acido-awards
+
+Depois copie e cole este comando no seu terminal:
+
+git remote set-url origin https://github.com/Guilherme/acido-awards.git
+git commit -m "Initial commit" && git push origin master
+
+OU use este comando completo que faz tudo de uma vez:
+
+cd D:\projetos\acido-awards && git remote remove origin 2>$null && git remote add origin https://github.com/Guilherme/acido-awards.git && git push -u origin master --force
+
+================================================================================
+
+COMANDO PARA SUA VPS APÓS PUBLICAR O REPOSITÓRIO NO GITHUB
+================================================================================
+
+ssh root@179.197.227.127
+git clone https://github.com/Guilherme/acido-awards.git ~/acido-awards && cd ~/acido-awards && cp .env.example .env && docker compose up -d --build && echo "✅ APLICAÇÃO RODANDO NA PORTA 4000 EM $(hostname)!"
+
+================================================================================
