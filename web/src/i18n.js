@@ -185,6 +185,7 @@ const ES = {
   'Você já selecionou 6 categorias. Desmarque uma para trocar.':
     'Ya seleccionaste 6 categorías. Desmarca una para cambiarla.',
   'Resetar': 'Restablecer',
+  'Resetar votos da etapa 2': 'Restablecer votos de la etapa 2',
   'Resetar votos de {nome}': 'Restablecer votos de {nome}',
   'Isso removerá todas as suas seleções e relações da etapa 2. Você poderá recomeçar a etapa 2.':
     'Esto eliminará todas tus selecciones y relaciones de la etapa 2. Podrás reiniciar la etapa 2.',

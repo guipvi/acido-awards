@@ -47,7 +47,7 @@ export default function Layout() {
     if (!window.confirm(t('Isso removerá todas as suas seleções e relações da etapa 2. Você poderá recomeçar a etapa 2.'))) return;
     try {
       await api('/stage2/reset', { method: 'POST' });
-      window.location.reload();
+      window.location.href = '/etapa2';
     } catch (err) {
       window.alert(err.message || t('Erro interno do servidor.'));
     }
@@ -126,8 +126,8 @@ export default function Layout() {
                   <CameraIcon size={12} />
                 </span>
               </button>
-              {location.pathname === '/etapa2' && (
-                <button type="button" className="btn btn-small btn-ghost" onClick={handleResetStage2} title={t('Resetar')}>
+              {(liveStage === 'etapa2') && (
+                <button type="button" className="btn btn-small btn-ghost" onClick={handleResetStage2} title={t('Resetar votos da etapa 2')}>
                   {t('Resetar')}
                 </button>
               )}
