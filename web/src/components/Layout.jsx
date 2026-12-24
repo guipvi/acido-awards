@@ -43,6 +43,16 @@ export default function Layout() {
     navigate('/');
   }
 
+  async function handleResetStage2() {
+    if (!window.confirm(t('Isso removerá todas as suas seleções e relações da etapa 2. Você poderá recomeçar a etapa 2.'))) return;
+    try {
+      await api('/stage2/reset', { method: 'POST' });
+      window.location.reload();
+    } catch (err) {
+      window.alert(err.message || t('Erro interno do servidor.'));
+    }
+  }
+
   function openPhotoModal() {
     setPreview(user?.foto || null);
     setPhotoError('');
@@ -116,6 +126,11 @@ export default function Layout() {
                   <CameraIcon size={12} />
                 </span>
               </button>
+              {location.pathname === '/etapa2' && (
+                <button type="button" className="btn btn-small btn-ghost" onClick={handleResetStage2} title={t('Resetar')}>
+                  {t('Resetar')}
+                </button>
+              )}
               <span className="user-name">{user.nome}</span>
               <button type="button" className="btn btn-small btn-ghost" onClick={handleLogout}>
                 <LogOutIcon size={16} /> {t('Sair')}
