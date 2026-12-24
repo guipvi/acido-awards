@@ -575,6 +575,18 @@ export function toggleStage3Vote(userId, targetUserId, awardId, selected, now = 
   return getStage3State(userId, now);
 }
 
+export function resetStage3VotesForTarget(userId, targetUserId, now = getNow()) {
+  const target = db.prepare('SELECT id FROM users WHERE id = ?').get(targetUserId);
+  if (!target) throw new HttpError(404, 'Usuário não encontrado.');
+  db.prepare('DELETE FROM votes WHERE user = ? AND user_voted = ?').run(userId, targetUserId);
+  return getStage3State(userId, now);
+}
+
+export function resetStage3AllVotes(userId, now = getNow()) {
+  db.prepare('DELETE FROM votes WHERE user = ?').run(userId);
+  return getStage3State(userId, now);
+}
+
 export function continueStage3(userId, now = getNow()) {
   const state = getStage3State(userId, now);
   if (!state.canContinue) {

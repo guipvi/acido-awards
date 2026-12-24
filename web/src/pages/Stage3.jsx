@@ -129,6 +129,26 @@ export default function Stage3() {
     }
   }
 
+  async function resetTarget(targetId, e) {
+    if (e) e.stopPropagation();
+    if (busyKey) return;
+    setPopupError('');
+    setBusyKey(`reset:${targetId}`);
+    try {
+      const res = await api(`/stage3/reset/${targetId}`, { method: 'POST' });
+      setData(res);
+    } catch (err) {
+      if (err.code === 'STAGE_CLOSED' || err.status === 401 || err.redirect) {
+        setPopupUserId(null);
+        await redirectAway(err);
+      } else {
+        setToast({ message: err.message, tone: 'error' });
+      }
+    } finally {
+      setBusyKey(null);
+    }
+  }
+
   async function handleContinue() {
     if (!canContinue || continuing) return;
     setContinuing(true);
@@ -210,6 +230,19 @@ export default function Stage3() {
                   <span className="avatar-initial">{u.nome.slice(0, 1).toUpperCase()}</span>
                 )}
               </span>
+              {u.count > 0 && (
+                <span
+                  className="btn btn-small btn-ghost target-reset"
+                  onClick={(e) => resetTarget(u.id, e)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resetTarget(u.id, e); } }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={t('Resetar votos de {nome}', { nome: u.nome })}
+                  title={t('Resetar votos de {nome}', { nome: u.nome })}
+                >
+                  {t('Resetar')}
+                </span>
+              )}
               <span className="target-info">
                 <span className="target-name">
                   {u.nome}

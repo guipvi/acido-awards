@@ -37,6 +37,8 @@ import {
   getDashboardData,
   getStage3State,
   toggleStage3Vote,
+  resetStage3VotesForTarget,
+  resetStage3AllVotes,
   continueStage3,
   backStage3,
   finalizeStage3,
@@ -404,6 +406,18 @@ app.post('/api/stage3/votes', requireAuth, (req, res) => {
     throw new HttpError(400, 'Dados de voto inválidos.');
   }
   res.json(toggleStage3Vote(req.user.id, targetUserId, awardId, !!body.selected, now));
+});
+
+app.post('/api/stage3/reset/:targetId', requireAuth, (req, res) => {
+  const now = assertStage('etapa3', req.user.id);
+  const targetUserId = Number(req.params.targetId);
+  if (!Number.isInteger(targetUserId)) throw new HttpError(400, 'Usuário inválido.');
+  res.json(resetStage3VotesForTarget(req.user.id, targetUserId, now));
+});
+
+app.post('/api/stage3/reset', requireAuth, (req, res) => {
+  const now = assertStage('etapa3', req.user.id);
+  res.json(resetStage3AllVotes(req.user.id, now));
 });
 
 app.post('/api/stage3/continue', requireAuth, (req, res) => {

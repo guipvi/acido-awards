@@ -538,6 +538,7 @@ a { color: inherit; }
 .target-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .mini-chip { font-size: 0.74rem; font-weight: 800; background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; line-height: 1.35; }
 .chip-empty { font-size: 0.78rem; font-weight: 700; opacity: 0.9; }
+.target-reset { margin-left: 4px; white-space: nowrap; flex: 0 0 auto; }
 .target-count {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-head);
   font-weight: 700; font-size: 0.95rem; background: var(--white); color: var(--ink);
