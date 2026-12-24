@@ -9,8 +9,8 @@ services:
       DB_PATH: /app/data/acido.sqlite
       APP_TZ: America/Sao_Paulo
       EVENT_YEAR: "2026"
-      ENABLE_MOCK: "true"
-      AUTO_SEED_SCENARIO: etapa1
+      ENABLE_MOCK: ${ENABLE_MOCK:-true}
+      AUTO_SEED_SCENARIO: ${AUTO_SEED_SCENARIO:-etapa1}
       # Opcional: sobrescrever datas (ISO 8601). Ex.:
       # STAGE1_DEADLINE: "2026-12-23T23:59:59-03:00"
       # UNLIMITED_FROM: "2026-12-25T00:00:00-03:00"

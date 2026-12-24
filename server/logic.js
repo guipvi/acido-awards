@@ -12,6 +12,16 @@ import {
 /* Utilidades gerais                                                   */
 /* ------------------------------------------------------------------ */
 
+/* Embaralha (Fisher-Yates) para exibir opções em ordem aleatória. */
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 export function findUserById(id) {
   return db.prepare('SELECT id, nome, foto, n_proposals, n_selecions, dispositivo FROM users WHERE id = ?').get(id);
 }
@@ -295,7 +305,7 @@ export function getStage2Data(userId) {
     phase: progress.stage2_phase,
     part2Index: progress.stage2_part2_index,
     selections: selectedIds,
-    awards: allAwards(),
+    awards: shuffleArray(allAwards()),
     limit: 6,
   };
 }
@@ -415,7 +425,7 @@ export function getPart2Data(userId) {
     return { done: true, redirect: '/dashboard' };
   }
   const current = selected[index];
-  const others = allAwards().filter((a) => a.id !== current.id);
+  const others = shuffleArray(allAwards().filter((a) => a.id !== current.id));
   const existing = getExistingRelationMap(userId, current.id);
   const relatedIds = [...existing.entries()].filter(([, v]) => v).map(([k]) => k);
   return {
@@ -698,7 +708,7 @@ export function getDashboardData(userId, now = getNow()) {
 export function getDashboardRelations(userId, awardId) {
   const award = db.prepare('SELECT id, nome FROM awards WHERE id = ?').get(awardId);
   if (!award) throw new HttpError(404, 'Categoria não encontrada.');
-  const others = allAwards().filter((a) => a.id !== award.id);
+  const others = shuffleArray(allAwards().filter((a) => a.id !== award.id));
   const existing = getExistingRelationMap(userId, award.id);
   return {
     award: { id: award.id, nome: award.nome },
