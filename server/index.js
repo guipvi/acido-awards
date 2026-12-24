@@ -29,6 +29,7 @@ import {
   selectStage2Award,
   deselectStage2Award,
   continueStage2Part1,
+  resetStage2,
   getPart2Data,
   submitPart2,
   analyzeRelations,
@@ -328,6 +329,11 @@ app.delete('/api/stage2/selections/:awardId', requireAuth, (req, res) => {
 app.post('/api/stage2/continue', requireAuth, (req, res) => {
   assertStage('etapa2', req.user.id);
   res.json(continueStage2Part1(req.user.id));
+});
+
+app.post('/api/stage2/reset', requireAuth, (req, res) => {
+  assertStage('etapa2', req.user.id);
+  res.json(resetStage2(req.user.id));
 });
 
 app.get('/api/stage2/part2', requireAuth, (req, res) => {

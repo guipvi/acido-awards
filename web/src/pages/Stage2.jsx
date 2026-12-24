@@ -23,6 +23,8 @@ export default function Stage2() {
   const [pageError, setPageError] = useState('');
   const [tileBusy, setTileBusy] = useState(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+  const [resetBusy, setResetBusy] = useState(false);
   const [continuing, setContinuing] = useState(false);
   const [introOpen, setIntroOpen] = useState(false);
   const [part2Busy, setPart2Busy] = useState(false);
@@ -146,6 +148,21 @@ export default function Stage2() {
     }
   }
 
+  async function confirmReset() {
+    setResetBusy(true);
+    try {
+      await api('/stage2/reset', { method: 'POST' });
+      setResetConfirmOpen(false);
+      await load();
+    } catch (err) {
+      setResetConfirmOpen(false);
+      if (err.code === 'STAGE_CLOSED' || err.status === 401 || err.redirect) await redirectAway(err);
+      else setToast({ message: err.message, tone: 'error' });
+    } finally {
+      setResetBusy(false);
+    }
+  }
+
   async function submitPart2({ skip = false, confirm = false } = {}) {
     if (!part2Data) return;
     const payload = {
@@ -240,9 +257,20 @@ export default function Stage2() {
               )}
             </p>
           </div>
-          <div className={`counter-pill ${count === LIMIT ? 'counter-done' : ''}`}>
-            <span className="counter-num">{count}</span>
-            <span>/ {LIMIT} {t('selecionadas')}</span>
+          <div className="row gap-sm">
+            {count > 0 && (
+              <button
+                type="button"
+                className="btn btn-small btn-ghost"
+                onClick={() => setResetConfirmOpen(true)}
+              >
+                {t('Resetar')}
+              </button>
+            )}
+            <div className={`counter-pill ${count === LIMIT ? 'counter-done' : ''}`}>
+              <span className="counter-num">{count}</span>
+              <span>/ {LIMIT} {t('selecionadas')}</span>
+            </div>
           </div>
         </div>
 
@@ -346,6 +374,33 @@ export default function Stage2() {
             </p>
           </Modal>
         )}
+
+        {resetConfirmOpen && (
+          <Modal
+            title={t('Tem certeza?')}
+            size="md"
+            onClose={resetBusy ? undefined : () => setResetConfirmOpen(false)}
+            footer={
+              <>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-big"
+                  onClick={() => setResetConfirmOpen(false)}
+                  disabled={resetBusy}
+                >
+                  {t('Não')}
+                </button>
+                <button type="button" className="btn btn-primary btn-big" onClick={confirmReset} disabled={resetBusy}>
+                  {resetBusy ? t('Avançando...') : t('Sim')}
+                </button>
+              </>
+            }
+          >
+            <p className="modal-lead">
+              {t('Isso removerá todas as suas seleções e relações da etapa 2. Você poderá recomeçar a etapa 2.')}
+            </p>
+          </Modal>
+        )}
       </div>
     );
   }
@@ -364,9 +419,20 @@ export default function Stage2() {
               {t('Você terá uma tela para cada categoria que votou. Selecione todas as categorias que acha que são a mesma coisa e devem ter os votos mesclados — ou pule para não registrar relações.')}
             </p>
           </div>
-          <div className="counter-pill">
-            <span className="counter-num">{part2Data.index + 1}</span>
-            <span>/ {part2Data.total}</span>
+          <div className="row gap-sm">
+            {part2Selected.size > 0 && (
+              <button
+                type="button"
+                className="btn btn-small btn-ghost"
+                onClick={() => setResetConfirmOpen(true)}
+              >
+                {t('Resetar')}
+              </button>
+            )}
+            <div className="counter-pill">
+              <span className="counter-num">{part2Data.index + 1}</span>
+              <span>/ {part2Data.total}</span>
+            </div>
           </div>
         </div>
 
@@ -449,6 +515,33 @@ export default function Stage2() {
             busy={keepBusy}
             keepLabel={t('Manter alterações')}
           />
+        )}
+
+        {resetConfirmOpen && (
+          <Modal
+            title={t('Tem certeza?')}
+            size="md"
+            onClose={resetBusy ? undefined : () => setResetConfirmOpen(false)}
+            footer={
+              <>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-big"
+                  onClick={() => setResetConfirmOpen(false)}
+                  disabled={resetBusy}
+                >
+                  {t('Não')}
+                </button>
+                <button type="button" className="btn btn-primary btn-big" onClick={confirmReset} disabled={resetBusy}>
+                  {resetBusy ? t('Avançando...') : t('Sim')}
+                </button>
+              </>
+            }
+          >
+            <p className="modal-lead">
+              {t('Isso removerá todas as suas seleções e relações da etapa 2. Você poderá recomeçar a etapa 2.')}
+            </p>
+          </Modal>
         )}
       </div>
     );

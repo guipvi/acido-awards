@@ -184,6 +184,9 @@ const ES = {
   'Selecione mais {n} categorias para liberar o botão.': 'Selecciona {n} categorías más para habilitar el botón.',
   'Você já selecionou 6 categorias. Desmarque uma para trocar.':
     'Ya seleccionaste 6 categorías. Desmarca una para cambiarla.',
+  'Resetar': 'Restablecer',
+  'Isso removerá todas as suas seleções e relações da etapa 2. Você poderá recomeçar a etapa 2.':
+    'Esto eliminará todas tus selecciones y relaciones de la etapa 2. Podrás reiniciar la etapa 2.',
   'Tem certeza?': '¿Estás seguro?',
   'Não selecione categorias repetidas ou conceitualmente iguais: seu voto será redundante e não contabilizará duas vezes.':
     'No selecciones categorías repetidas o conceptualmente iguales: tu voto será redundante y no contará dos veces.',
@@ -385,6 +388,7 @@ const SERVER_PATTERNS = [
   [/^Você já propôs (\d+) categorias?\. No dia (.+) o limite será liberado\.$/, 'Ya propusiste $1 categorías. El $2 se liberará el límite.'],
   [/^Você já propôs (\d+) categorias?\. O limite será liberado no dia (.+)\.$/, 'Ya propusiste $1 categorías. El límite se liberará el $2.'],
   [/^Você precisa entrar para continuar\.$/, 'Debes iniciar sesión para continuar.'],
+  [/^Não é possível resetar a etapa 2 depois que a etapa 3 começou\.$/, 'No es posible restablecer la etapa 2 después de que comenzó la etapa 3.'],
   [/^Você já propôs (\d+) categorias?\.$/, 'Ya propusiste $1 categorías.'],
   [/^Você já propôs (\d+) de (\d+) categorias\.$/, 'Ya propusiste $1 de $2 categorías.'],
   [/^As 40 categorias já foram propostas( \(ordem de criação\))?\.$/, 'Las 40 categorías ya fueron propuestas (orden de creación).'],

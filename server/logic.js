@@ -353,6 +353,26 @@ export function continueStage2Part1(userId) {
   return { phase: 'part2', part2Index: 0 };
 }
 
+/* Remove todas as seleções e relações da etapa 2 do usuário (volta para a parte 1). */
+export function resetStage2(userId) {
+  const progress = getProgress(userId);
+  if (progress.stage3_continued || progress.stage3_finalized) {
+    throw new HttpError(
+      'Não é possível resetar a etapa 2 depois que a etapa 3 começou.',
+      { code: 'STAGE3_LOCKED' }
+    );
+  }
+  db.prepare('DELETE FROM awards_selection WHERE id_usuario = ?').run(userId);
+  db.prepare('DELETE FROM awards_relations WHERE user = ?').run(userId);
+  db.prepare(
+    "UPDATE user_progress SET stage2_phase = 'part1', stage2_part2_index = 0, stage2_done_at = NULL WHERE user_id = ?"
+  ).run(userId);
+  db.prepare(
+    'UPDATE users SET n_selecions = (SELECT COUNT(*) FROM awards_selection WHERE id_usuario = ?) WHERE id = ?'
+  ).run(userId, userId);
+  return getStage2Data(userId);
+}
+
 function getExistingRelationMap(userId, awardId) {
   const rows = db
     .prepare(
